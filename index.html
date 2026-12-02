@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BEAM CAFE • บีมคาเฟ่ — Neo-Futuristic Blue & White Patisserie</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@200;300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="antialiased selection:bg-[#1D4ED8] selection:text-white">
+
+  <!-- Interactive Sapphire Particle Constellation Background -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Custom Magnetic Ring Cursor -->
+  <div id="custom-cursor">
+    <span id="cursor-text"></span>
+  </div>
+
+  <!-- Preloader: Laser & Quantum Counter -->
+  <div id="preloader" class="fixed inset-0 z-[100] bg-white flex flex-col justify-between p-6 md:p-12 transition-all duration-1000 ease-[cubic-bezier(0.85,0,0.15,1)]">
+    <div class="flex justify-between items-center text-[11px] font-mono tracking-[0.3em] uppercase text-[#0F172A]/40">
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#1D4ED8] animate-ping"></span> BEAM CAFE // ATELIER 2026</span>
+      <span>SYS.INIT_BLUE_WHITE</span>
+    </div>
+
+    <div class="my-auto flex flex-col items-center justify-center relative">
+      <!-- Rotating Geometric Rings -->
+      <div class="relative w-32 h-32 flex items-center justify-center mb-6">
+        <div class="absolute inset-0 rounded-full border border-[#1D4ED8]/20 animate-[spin_4s_linear_infinite]"></div>
+        <div class="absolute inset-2 rounded-full border-t-2 border-r-2 border-[#1D4ED8] animate-[spin_1.5s_linear_infinite]"></div>
+        <div class="absolute inset-5 rounded-full border-b-2 border-l-2 border-[#3B82F6] animate-[spin_2.5s_linear_infinite_reverse]"></div>
+        <div class="w-3 h-3 rounded-full bg-[#1D4ED8] shadow-[0_0_20px_#1D4ED8]"></div>
+      </div>
+
+      <div class="text-center">
+        <p class="font-display font-extrabold text-xl tracking-[0.2em] text-[#0F172A]">BEAM CAFE</p>
+        <p class="text-xs text-[#1D4ED8] font-medium tracking-[0.35em] mt-1">บีมคาเฟ่</p>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-3">
+      <div class="flex justify-between items-end">
+        <span class="text-[11px] font-mono tracking-[0.25em] uppercase text-[#1D4ED8] font-semibold">CALIBRATING EXPERIENCE...</span>
+        <div class="font-display text-5xl md:text-7xl font-extrabold tracking-tighter text-[#0F172A] leading-none">
+          <span id="loader-percent">0</span><span class="text-2xl text-[#1D4ED8]">%</span>
+        </div>
+      </div>
+      <div class="w-full h-[3px] bg-slate-100 rounded-full overflow-hidden">
+        <div id="loader-bar" class="h-full w-0 bg-gradient-to-r from-[#1D4ED8] via-[#3B82F6] to-[#60A5FA] shadow-[0_0_15px_#2563EB] transition-all duration-150"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Dynamic Capsule Navbar -->
+  <header class="fixed top-4 md:top-6 left-0 right-0 z-50 px-4 md:px-8 pointer-events-none">
+    <nav id="navbar" class="pointer-events-auto max-w-6xl mx-auto rounded-full glass-capsule px-4 md:px-6 py-2.5 md:py-3 flex items-center justify-between gap-3 transition-all duration-500">
+      <!-- Brand -->
+      <a href="#menu" class="flex items-center gap-3 group shrink-0" data-cursor="BEAM">
+        <div class="relative w-9 h-9 rounded-full bg-gradient-to-tr from-[#1D4ED8] to-[#3B82F6] flex items-center justify-center text-white shadow-[0_6px_18px_rgba(29,78,216,0.35)] group-hover:scale-110 transition-transform">
+          <span class="font-display font-extrabold text-sm tracking-tighter">B</span>
+          <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-white"></span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display text-sm md:text-base font-extrabold tracking-tight text-[#0F172A] leading-none">BEAM CAFE</span>
+          <span class="text-[10px] font-medium text-[#1D4ED8] tracking-widest mt-0.5">บีมคาเฟ่</span>
+        </div>
+      </a>
+
+      <!-- Live Search Input -->
+      <div class="hidden sm:flex items-center flex-1 max-w-xs md:max-w-sm bg-slate-100/80 hover:bg-slate-100 focus-within:bg-white focus-within:ring-2 focus-within:ring-[#1D4ED8]/25 border border-slate-200/70 rounded-full px-3.5 py-1.5 transition-all">
+        <svg class="w-4 h-4 text-[#1D4ED8] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <input id="search-input" type="text" placeholder="ค้นหาเมนูขนม มัทฉะ กาแฟ..." class="w-full bg-transparent text-xs text-[#0F172A] placeholder-slate-400 px-2.5 focus:outline-none" />
+        <button id="clear-search" class="hidden text-[10px] font-mono text-slate-400 hover:text-[#1D4ED8]">ESC</button>
+      </div>
+
+      <!-- Status & Cart Button -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50/90 border border-blue-100 text-[11px] font-medium text-[#1D4ED8]">
+          <span class="w-2 h-2 rounded-full bg-[#1D4ED8] animate-pulse"></span>
+          <span>เปิดรับออเดอร์ • 15 นาที</span>
+        </div>
+
+        <button id="open-admin-btn" class="flex items-center justify-center w-9 h-9 rounded-full border border-slate-200 bg-white text-[#1D4ED8] hover:bg-[#1D4ED8] hover:text-white transition-all shadow-sm" title="ระบบแอดมิน" data-cursor="ADMIN">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15a3 3 0 100-6 3 3 0 000 6z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06-1.9 1.9-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V20h-2.7v-.1a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06-1.9-1.9.06-.06A1.65 1.65 0 008 15a1.65 1.65 0 00-1.51-1H6v-2.7h.49A1.65 1.65 0 008 10.29a1.65 1.65 0 00-.33-1.82l-.06-.06 1.9-1.9.06.06A1.65 1.65 0 0011.39 6a1.65 1.65 0 001-1.51V4h2.7v.49A1.65 1.65 0 0016.1 6a1.65 1.65 0 001.82-.33l.06-.06 1.9 1.9-.06.06A1.65 1.65 0 0019.49 10H20v2.7h-.49A1.65 1.65 0 0019.4 15z"/>
+          </svg>
+        </button>
+
+        <button id="open-cart-btn" class="magnetic-btn relative flex items-center gap-2.5 px-4 md:px-5 py-2 rounded-full bg-[#0F172A] text-white hover:bg-[#1D4ED8] transition-all duration-300 shadow-[0_10px_25px_-5px_rgba(15,23,42,0.25)]" data-cursor="BOX">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+          </svg>
+          <span class="text-xs font-semibold tracking-wide hidden md:inline">กล่องขนม</span>
+          <span id="cart-badge" class="w-5 h-5 rounded-full bg-[#3B82F6] text-white text-[11px] font-bold flex items-center justify-center transition-transform">2</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 pt-24 md:pt-28">
+    <!-- Kinetic Velocity Marquee -->
+    <div class="py-3 bg-[#1D4ED8] text-white overflow-hidden select-none shadow-[0_10px_30px_rgba(29,78,216,0.18)]">
+      <div class="marquee-track flex whitespace-nowrap gap-10 items-center text-[11px] font-mono tracking-[0.28em] uppercase font-medium">
+        <span>BEAM CAFE • บีมคาเฟ่</span>
+        <span class="text-blue-300">✦</span>
+        <span>SAPPHIRE MATCHA ATELIER</span>
+        <span class="text-blue-300">✦</span>
+        <span>FRENCH NORMANDY BUTTER</span>
+        <span class="text-blue-300">✦</span>
+        <span>-18°C NITRO COLD BREW</span>
+        <span class="text-blue-300">✦</span>
+        <span>FRESHLY BAKED EVERY HOUR</span>
+        <span class="text-blue-300">✦</span>
+        <span>BEAM CAFE • บีมคาเฟ่</span>
+        <span class="text-blue-300">✦</span>
+        <span>SAPPHIRE MATCHA ATELIER</span>
+        <span class="text-blue-300">✦</span>
+        <span>FRENCH NORMANDY BUTTER</span>
+        <span class="text-blue-300">✦</span>
+        <span>-18°C NITRO COLD BREW</span>
+        <span class="text-blue-300">✦</span>
+        <span>FRESHLY BAKED EVERY HOUR</span>
+        <span class="text-blue-300">✦</span>
+      </div>
+    </div>
+    <div class="liquid-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 34" preserveAspectRatio="none">
+        <path d="M0 18C120 36 240 36 360 18C480 0 600 0 720 18C840 36 960 36 1080 18C1200 0 1320 0 1440 18V34H0Z" opacity="0.12"></path>
+        <path d="M0 20C150 2 300 2 450 20C600 38 750 38 900 20C1050 2 1200 2 1440 20V34H0Z" opacity="0.22"></path>
+        <path d="M0 24C180 8 360 8 540 24C720 40 900 40 1080 24C1260 8 1350 8 1440 24V34H0Z" opacity="1"></path>
+      </svg>
+    </div>
+
+    <!-- Curated Patisserie & Coffee Menu -->
+    <section id="menu" class="py-12 md:py-16 px-4 sm:px-8 max-w-7xl mx-auto">
+      <!-- Top Header & Promo Pill -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal-up">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/70 text-[#1D4ED8] text-[10px] font-mono tracking-[0.22em] uppercase mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#1D4ED8] animate-ping"></span>
+            <span class="scramble-text" data-text="BEAM CAFE // DIGITAL PATISSERIE">BEAM CAFE // DIGITAL PATISSERIE</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#0F172A] leading-[1.1]">
+            <span class="scramble-text" data-text="เมนูซิกเนเจอร์">เมนูซิกเนเจอร์</span>
+            <span class="font-serif-editorial italic font-normal text-[#1D4ED8]">บีมคาเฟ่</span>
+          </h1>
+          <p class="text-sm text-slate-500 mt-2.5 max-w-xl font-light">
+            รังสรรค์ด้วยเทคนิคขนมอบฝรั่งเศส-ญี่ปุ่นสมัยใหม่ เลือกปรับระดับความหวานและท็อปปิ้งได้ตามต้องการ
+          </p>
+        </div>
+
+        <!-- Promo Code Copy Card -->
+        <div class="flex items-center justify-between sm:justify-start gap-4 px-5 py-3.5 rounded-2xl bg-white/90 backdrop-blur-md border border-blue-100 shadow-[0_12px_30px_-10px_rgba(29,78,216,0.12)]">
+          <div>
+            <p class="text-[10px] font-mono uppercase tracking-widest text-slate-400">SPECIAL PRIVILEGE</p>
+            <p class="text-xs font-semibold text-[#0F172A] mt-0.5">ลดทันที 20% ทุกออเดอร์</p>
+          </div>
+          <button onclick="copyPromoCode()" id="promo-pill" class="px-3.5 py-2 rounded-xl bg-[#1D4ED8] text-white font-mono text-xs font-bold tracking-wider hover:bg-[#0F172A] transition-colors flex items-center gap-1.5 shadow-sm" data-cursor="COPY">
+            <span>BEAM20</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search Bar -->
+      <div class="sm:hidden mb-6">
+        <div class="flex items-center bg-white border border-slate-200 rounded-2xl px-4 py-2.5 shadow-sm">
+          <svg class="w-4 h-4 text-[#1D4ED8]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="mobile-search-input" type="text" placeholder="ค้นหาเมนูขนม มัทฉะ กาแฟ..." class="w-full bg-transparent text-xs text-[#0F172A] placeholder-slate-400 px-2.5 focus:outline-none" />
+        </div>
+      </div>
+
+      <!-- Animated Sliding Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-10 reveal-up">
+        <div id="filter-container" class="relative inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-white/80 backdrop-blur-md border border-slate-200/80 shadow-sm">
+          <button class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold transition-all duration-300 bg-[#1D4ED8] text-white shadow-[0_6px_16px_rgba(29,78,216,0.28)]" data-filter="all">
+            ทั้งหมด (15)
+          </button>
+          <button class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all duration-300 text-slate-600 hover:text-[#1D4ED8] hover:bg-blue-50/70" data-filter="drink">
+            เครื่องดื่ม (6)
+          </button>
+          <button class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all duration-300 text-slate-600 hover:text-[#1D4ED8] hover:bg-blue-50/70" data-filter="dessert">
+            ของหวาน (9)
+          </button>
+        </div>
+
+        <div class="text-xs font-mono text-slate-400">
+          SHOWING <span id="item-count" class="text-[#1D4ED8] font-bold">15</span> ITEMS
+        </div>
+      </div>
+
+      <!-- Menu Cards Grid (3D Holographic Parallax + Spotlight) -->
+      <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-7">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="empty-search" class="hidden py-20 text-center">
+        <div class="w-16 h-16 rounded-2xl bg-blue-50 text-[#1D4ED8] flex items-center justify-center mx-auto mb-4">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-[#0F172A]">ไม่พบเมนูที่ค้นหา</h3>
+        <p class="text-xs text-slate-500 mt-1">ลองค้นหาด้วยคำอื่น เช่น มัทฉะ, ครัวซองต์, บลูเบอร์รี หรือกาแฟ</p>
+        <button onclick="resetSearch()" class="mt-5 px-5 py-2.5 rounded-full bg-[#1D4ED8] text-white text-xs font-semibold hover:bg-[#0F172A] transition-colors">
+          แสดงเมนูทั้งหมด
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Modern Footer -->
+  <footer class="relative z-10 border-t border-slate-200/80 bg-white/80 backdrop-blur-md py-12 px-6 md:px-12 mt-10">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-[#1D4ED8] text-white flex items-center justify-center font-display font-extrabold text-sm">B</div>
+        <div>
+          <p class="font-display font-bold text-sm text-[#0F172A]">BEAM CAFE • บีมคาเฟ่</p>
+          <p class="text-[11px] text-slate-400">Contemporary Blue & White Patisserie Atelier • Open Daily 08:00 – 21:00</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-6 text-xs text-slate-500 font-medium">
+        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#1D4ED8]"></span> สั่งครบ ฿650 ส่งฟรีด่วนพิเศษ</span>
+        <span class="font-mono text-[#1D4ED8]">@BEAMCAFE.BKK</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Item Customization Modal -->
+  <div id="dish-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-[#0F172A]/45 backdrop-blur-md opacity-0 transition-opacity duration-300">
+    <div id="dish-modal-card" class="relative w-full max-w-2xl rounded-[2rem] bg-white border border-blue-100 overflow-hidden shadow-[0_30px_80px_-15px_rgba(15,23,42,0.3)] transform scale-95 transition-transform duration-300">
+      <button id="close-dish-modal" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 backdrop-blur-md border border-slate-200 text-[#0F172A] flex items-center justify-center hover:bg-[#1D4ED8] hover:text-white transition-colors shadow-sm">
+        ✕
+      </button>
+
+      <div class="grid grid-cols-1 md:grid-cols-2">
+        <div class="relative h-64 md:h-full bg-slate-100 overflow-hidden">
+          <img id="modal-img" src="" alt="" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0F172A]/60 via-transparent to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
+            <span id="modal-tag" class="px-3 py-1 rounded-full bg-[#1D4ED8]/90 backdrop-blur-md text-[10px] font-mono uppercase tracking-wider">SIGNATURE</span>
+            <span id="modal-cal" class="text-[11px] font-mono bg-black/30 backdrop-blur-md px-2.5 py-1 rounded-full">280 KCAL</span>
+          </div>
+        </div>
+
+        <div class="p-6 md:p-8 flex flex-col justify-between">
+          <div>
+            <p id="modal-en" class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#1D4ED8] font-semibold">SAPPHIRE TART</p>
+            <h3 id="modal-title" class="text-xl md:text-2xl font-bold mt-1 text-[#0F172A]">ทาร์ตครีมมัทฉะอัญชัน</h3>
+            <p id="modal-desc" class="text-xs text-slate-500 mt-2 leading-relaxed font-light"></p>
+
+            <!-- Sweetness Level -->
+            <div class="mt-5">
+              <label class="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-400 block mb-2">ระดับความหวาน (Sweetness)</label>
+              <div class="grid grid-cols-3 gap-2" id="sweet-options">
+                <button type="button" class="sweet-btn py-2 rounded-xl border border-slate-200 text-xs font-medium text-slate-600 hover:border-[#1D4ED8]" data-sweet="หวานน้อย 25%">หวานน้อย 25%</button>
+                <button type="button" class="sweet-btn active py-2 rounded-xl border border-[#1D4ED8] bg-blue-50 text-[#1D4ED8] text-xs font-semibold" data-sweet="พอดี 50%">พอดี 50%</button>
+                <button type="button" class="sweet-btn py-2 rounded-xl border border-slate-200 text-xs font-medium text-slate-600 hover:border-[#1D4ED8]" data-sweet="หวานปกติ 100%">ปกติ 100%</button>
+              </div>
+            </div>
+
+            <!-- Add-on Topping -->
+            <div class="mt-4">
+              <label class="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-400 block mb-2">ท็อปปิ้งพรีเมียม</label>
+              <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-[#1D4ED8] bg-slate-50/60 transition-colors">
+                <div class="flex items-center gap-2.5">
+                  <input type="checkbox" id="addon-silver" class="accent-[#1D4ED8] w-4 h-4 rounded" />
+                  <span class="text-xs text-[#0F172A] font-medium">แผ่นเงินบริสุทธิ์ & ครีมมาสคาร์โปเน</span>
+                </div>
+                <span class="text-xs text-[#1D4ED8] font-mono font-bold">+฿45</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[10px] text-slate-400 font-mono block">TOTAL</span>
+              <span id="modal-price" class="text-2xl font-display font-extrabold text-[#0F172A]">฿265</span>
+            </div>
+            <button id="modal-add-btn" class="flex-1 py-3.5 px-5 rounded-full bg-[#1D4ED8] text-white text-xs font-bold tracking-wider hover:bg-[#0F172A] transition-all shadow-[0_10px_25px_-5px_rgba(29,78,216,0.4)]">
+              + เพิ่มลงกล่องขนม
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Pastry Box Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-[80] hidden">
+    <div id="cart-backdrop" class="absolute inset-0 bg-[#0F172A]/40 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+    <aside id="cart-panel" class="absolute top-0 right-0 h-full w-full max-w-md bg-white border-l border-blue-100 p-6 md:p-8 flex flex-col justify-between transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-slate-100">
+          <div>
+            <span class="font-mono text-[10px] tracking-[0.25em] uppercase text-[#1D4ED8] font-semibold">BEAM CAFE BOX</span>
+            <h3 class="text-xl font-bold text-[#0F172A]">กล่องขนมของคุณ</h3>
+          </div>
+          <button id="close-cart-btn" class="w-10 h-10 rounded-full bg-slate-100 text-[#0F172A] flex items-center justify-center hover:bg-[#1D4ED8] hover:text-white transition-colors">
+            ✕
+          </button>
+        </div>
+
+        <!-- Free Delivery Progress -->
+        <div class="mt-4 p-4 rounded-2xl bg-blue-50/70 border border-blue-100">
+          <div class="flex justify-between text-xs mb-2">
+            <span id="shipping-msg" class="text-slate-600 font-medium">สั่งเพิ่ม ฿165 เพื่อรับสิทธิ์ส่งฟรี</span>
+            <span id="shipping-percent" class="text-[#1D4ED8] font-mono font-bold">75%</span>
+          </div>
+          <div class="w-full h-2 bg-white rounded-full overflow-hidden p-0.5">
+            <div id="shipping-bar" class="h-full bg-gradient-to-r from-[#1D4ED8] to-[#3B82F6] rounded-full transition-all duration-500" style="width: 75%"></div>
+          </div>
+        </div>
+
+        <!-- Cart Items -->
+        <div id="cart-items-container" class="mt-5 space-y-3 max-h-[42vh] overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- Summary & Checkout -->
+      <div class="pt-5 border-t border-slate-100 space-y-4">
+        <div class="flex gap-2">
+          <input id="promo-input" type="text" placeholder="ใส่โค้ด BEAM20 ลด 20%" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#1D4ED8]" />
+          <button id="apply-promo-btn" class="px-4 py-2.5 rounded-xl bg-blue-50 border border-blue-200 text-xs font-bold text-[#1D4ED8] hover:bg-[#1D4ED8] hover:text-white transition-colors">
+            ใช้โค้ด
+          </button>
+        </div>
+
+        <div class="space-y-1.5 text-xs">
+          <div class="flex justify-between text-slate-500">
+            <span>ยอดรวมเมนู</span>
+            <span id="cart-subtotal" class="font-mono">฿485</span>
+          </div>
+          <div id="discount-row" class="hidden justify-between text-[#1D4ED8] font-semibold">
+            <span>ส่วนลดพิเศษ (BEAM20)</span>
+            <span id="cart-discount" class="font-mono">-฿97</span>
+          </div>
+          <div class="flex justify-between text-slate-500">
+            <span>ค่าจัดส่งควบคุมความเย็น</span>
+            <span id="cart-shipping" class="font-mono">฿45</span>
+          </div>
+          <div class="flex justify-between text-base font-bold text-[#0F172A] pt-2 border-t border-slate-100">
+            <span>ยอดชำระสุทธิ</span>
+            <span id="cart-total" class="text-[#1D4ED8] font-display text-xl font-extrabold">฿530</span>
+          </div>
+        </div>
+
+        <button id="checkout-btn" class="w-full py-4 rounded-full bg-[#1D4ED8] text-white font-bold text-xs tracking-[0.2em] uppercase hover:bg-[#0F172A] transition-all shadow-[0_12px_30px_-5px_rgba(29,78,216,0.4)]">
+          ยืนยันสั่งออเดอร์บีมคาเฟ่
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Order Success Modal -->
+  <div id="success-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-[#0F172A]/50 backdrop-blur-md">
+    <div class="relative w-full max-w-md rounded-[2rem] bg-white border border-blue-100 p-8 text-center shadow-2xl">
+      <div class="w-20 h-20 rounded-full bg-blue-50 border border-blue-200 flex items-center justify-center mx-auto mb-5">
+        <svg class="w-10 h-10 text-[#1D4ED8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path class="checkmark-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+      <span class="font-mono text-[10px] tracking-[0.3em] uppercase text-[#1D4ED8] font-bold">ORDER #BEAM-2026</span>
+      <h3 class="text-2xl font-bold mt-2 text-[#0F172A]">บีมคาเฟ่รับออเดอร์แล้ว</h3>
+      <p class="text-xs text-slate-500 mt-2 leading-relaxed font-light">
+        บาริสต้าและเชฟขนมอบกำลังเตรียมกล่องขนมของคุณอย่างพิถีพิถัน พร้อมจัดส่งภายใน 25–30 นาที
+      </p>
+      <button id="close-success-btn" class="mt-6 w-full py-3.5 rounded-full bg-[#0F172A] text-white text-xs font-bold tracking-wider hover:bg-[#1D4ED8] transition-colors">
+        กลับสู่หน้าร้านบีมคาเฟ่
+      </button>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="admin-login-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-[#0F172A]/55 backdrop-blur-md">
+    <div class="w-full max-w-sm rounded-[2rem] bg-white border border-blue-100 p-7 shadow-2xl">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <p class="text-[10px] font-mono tracking-[0.25em] uppercase text-[#1D4ED8] font-bold">BEAM ADMIN</p>
+          <h3 class="text-xl font-bold text-[#0F172A] mt-1">เข้าสู่ระบบผู้ดูแล</h3>
+        </div>
+        <button id="close-admin-login" class="w-9 h-9 rounded-full bg-slate-100 text-[#0F172A] hover:bg-[#1D4ED8] hover:text-white transition-colors">✕</button>
+      </div>
+      <form id="admin-login-form" class="space-y-4">
+        <div>
+          <label class="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-2">รหัสแอดมิน</label>
+          <input id="admin-password" type="password" autocomplete="current-password" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-[#0F172A] focus:outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/10" placeholder="กรอกรหัส" />
+        </div>
+        <p id="admin-login-error" class="hidden text-xs text-red-500">รหัสผ่านไม่ถูกต้อง</p>
+        <button type="submit" class="w-full rounded-full bg-[#1D4ED8] py-3.5 text-xs font-bold tracking-wider text-white hover:bg-[#0F172A] transition-colors">เข้าสู่ระบบแอดมิน</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div id="admin-dashboard-modal" class="fixed inset-0 z-[100] hidden bg-[#F8FAFC]/98 backdrop-blur-md">
+    <div class="h-full overflow-y-auto">
+      <header class="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur-md">
+        <div class="mx-auto max-w-7xl px-4 sm:px-8 py-4 flex items-center justify-between">
+          <div>
+            <p class="text-[10px] font-mono tracking-[0.25em] text-[#1D4ED8] font-bold">BEAM CAFE // ADMIN</p>
+            <h2 class="text-lg font-bold text-[#0F172A]">จัดการเมนูร้าน</h2>
+          </div>
+          <button id="close-admin-dashboard" class="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 hover:border-[#1D4ED8] hover:text-[#1D4ED8] transition-colors">ออกจากระบบ</button>
+        </div>
+      </header>
+
+      <main class="mx-auto max-w-7xl px-4 sm:px-8 py-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <div class="rounded-2xl border border-slate-200 bg-white p-5">
+            <p class="text-[10px] font-mono uppercase text-slate-400">เมนูทั้งหมด</p>
+            <p id="admin-total-count" class="mt-1 text-3xl font-bold text-[#0F172A]">0</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5">
+            <p class="text-[10px] font-mono uppercase text-slate-400">เครื่องดื่ม</p>
+            <p id="admin-drink-count" class="mt-1 text-3xl font-bold text-[#1D4ED8]">0</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5">
+            <p class="text-[10px] font-mono uppercase text-slate-400">ของหวาน</p>
+            <p id="admin-dessert-count" class="mt-1 text-3xl font-bold text-[#1D4ED8]">0</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5">
+            <p class="text-[10px] font-mono uppercase text-slate-400">ราคาสูงสุด</p>
+            <p id="admin-max-price" class="mt-1 text-3xl font-bold text-[#0F172A]">฿0</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[360px_minmax(0,1fr)] gap-6">
+          <section class="rounded-[1.5rem] border border-slate-200 bg-white p-5 h-fit">
+            <h3 id="admin-form-title" class="text-base font-bold text-[#0F172A] mb-5">เพิ่มเมนูใหม่</h3>
+            <form id="admin-menu-form" class="space-y-3">
+              <input id="admin-edit-id" type="hidden" />
+              <input id="admin-item-name" required class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#1D4ED8]" placeholder="ชื่อเมนูภาษาไทย" />
+              <input id="admin-item-en" required class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#1D4ED8]" placeholder="ชื่อเมนูภาษาอังกฤษ" />
+              <select id="admin-item-type" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]">
+                <option value="drink">เครื่องดื่ม</option>
+                <option value="dessert">ของหวาน</option>
+              </select>
+              <textarea id="admin-item-desc" required rows="3" class="w-full resize-none rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#1D4ED8]" placeholder="รายละเอียดเมนู"></textarea>
+              <div class="grid grid-cols-2 gap-3">
+                <input id="admin-item-price" required type="number" min="0" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#1D4ED8]" placeholder="ราคา" />
+                <input id="admin-item-cal" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#1D4ED8]" placeholder="แคลอรี่" />
+              </div>
+              <input id="admin-item-img" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#1D4ED8]" placeholder="ลิงก์รูปภาพ หรือเว้นว่าง" />
+              <label class="block">
+                <span class="text-[10px] font-mono uppercase text-slate-400">อัปโหลดรูปจากเครื่อง</span>
+                <input id="admin-item-file" type="file" accept="image/*" class="mt-1 block w-full text-xs text-slate-500 file:mr-3 file:rounded-full file:border-0 file:bg-blue-50 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-[#1D4ED8]" />
+                <span class="mt-1 block text-[10px] leading-relaxed text-slate-400">ถ้าจะเผยแพร่บน GitHub ให้วางไฟล์รูปไว้ในโฟลเดอร์ assets แล้วใส่พาธ เช่น assets/my-menu.png รูปที่อัปโหลดจากเครื่องจะบันทึกไว้เฉพาะเบราว์เซอร์นี้</span>
+              </label>
+              <div class="flex gap-2 pt-2">
+                <button type="submit" class="flex-1 rounded-full bg-[#1D4ED8] py-3 text-xs font-bold text-white hover:bg-[#0F172A] transition-colors">บันทึกเมนู</button>
+                <button id="admin-reset-form" type="button" class="rounded-full border border-slate-200 px-4 py-3 text-xs font-semibold text-slate-500 hover:text-[#1D4ED8]">ล้าง</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="rounded-[1.5rem] border border-slate-200 bg-white overflow-hidden">
+            <div class="border-b border-slate-100 px-5 py-4 flex items-center justify-between">
+              <h3 class="text-base font-bold text-[#0F172A]">รายการเมนู</h3>
+              <button id="admin-reset-data" type="button" class="text-[11px] font-semibold text-slate-400 hover:text-red-500">รีเซ็ตเมนูเริ่มต้น</button>
+            </div>
+            <div id="admin-menu-list" class="divide-y divide-slate-100 max-h-[520px] overflow-y-auto"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
